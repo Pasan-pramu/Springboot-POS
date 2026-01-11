@@ -46,6 +46,7 @@ public class Customer {
     public Customer() {
     }
 
+
     public Customer(int customerId, String customerName, String customerAddress, double customerSalary, ArrayList customerNumber, String nic, boolean active) {
         this.customerId = customerId;
         this.customerName = customerName;
