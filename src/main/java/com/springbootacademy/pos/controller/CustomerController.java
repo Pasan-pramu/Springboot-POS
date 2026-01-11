@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/v1/customers")
+@RequestMapping("api/v1/customer")
 @CrossOrigin
 public class CustomerController {
 
@@ -68,6 +68,15 @@ public class CustomerController {
         String deleted =  customerService.deleteCustomer(customerId);
         return  deleted;
         }
+
+    @GetMapping(
+            path="/get-all-customers-by-active-state/{status}"
+    )
+        public List<CustomerDTO> getAllCustomersByActiveState(@PathVariable(value="status") boolean  activeState){
+        List<CustomerDTO> allCustomers = customerService.getAllCustomersByActivestate(activeState);
+        return allCustomers ;
+    }
+
     }
 
 

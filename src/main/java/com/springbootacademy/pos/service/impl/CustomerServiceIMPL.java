@@ -32,26 +32,25 @@ public class CustomerServiceIMPL  implements CustomerService {
         );
 
         customerRepo.save(customer);
-        return  customerDTO.getCustomerName();
+        return customerDTO.getCustomerName();
     }
 
     @Override
     public String updateCustomer(CustomerUpdateDTO customerUpdateDTO) {
 
-        if(customerRepo.existsById(customerUpdateDTO.getCustomerId())){
-             Customer customer = customerRepo.getReferenceById(customerUpdateDTO.getCustomerId());
+        if (customerRepo.existsById(customerUpdateDTO.getCustomerId())) {
+            Customer customer = customerRepo.getReferenceById(customerUpdateDTO.getCustomerId());
 
 
-             customer.setCustomerName(customerUpdateDTO.getCustomerName());
+            customer.setCustomerName(customerUpdateDTO.getCustomerName());
             customer.setCustomerAddress(customerUpdateDTO.getCustomerAddress());
             customer.setCustomerSalary(customerUpdateDTO.getCustomerSalary());
 
             customerRepo.save(customer);
-            return customerUpdateDTO.getCustomerName()+ " updated Successfully";
-            
+            return customerUpdateDTO.getCustomerName() + " updated Successfully";
 
 
-        }else{
+        } else {
             throw new RuntimeException("no data found for that id");
         }
 
@@ -60,7 +59,7 @@ public class CustomerServiceIMPL  implements CustomerService {
     @Override
     public CustomerDTO getCustomerById(int customerId) {
 
-        if(customerRepo.existsById(customerId)){
+        if (customerRepo.existsById(customerId)) {
             Customer customer = customerRepo.getReferenceById(customerId);
 
             CustomerDTO customerDTO = new CustomerDTO(
@@ -75,7 +74,7 @@ public class CustomerServiceIMPL  implements CustomerService {
 
             return customerDTO;
 
-        }else{
+        } else {
             throw new RuntimeException("no data found for that id");
         }
     }
@@ -87,9 +86,9 @@ public class CustomerServiceIMPL  implements CustomerService {
 
         List<CustomerDTO> customerDTOList = new ArrayList<>();
 
-        for ( Customer customer : getAllCustomers){
+        for (Customer customer : getAllCustomers) {
             CustomerDTO customerDTO = new CustomerDTO(
-                      customer.getCustomerId(),
+                    customer.getCustomerId(),
                     customer.getCustomerName(),
                     customer.getCustomerAddress(),
                     customer.getCustomerSalary(),
@@ -97,19 +96,41 @@ public class CustomerServiceIMPL  implements CustomerService {
                     customer.getNic(),
                     customer.isActive()
             );
-                    customerDTOList.add(customerDTO);
+            customerDTOList.add(customerDTO);
         }
-                    return customerDTOList;
+        return customerDTOList;
     }
 
     @Override
     public String deleteCustomer(int customerId) {
-        if (customerRepo.existsById(customerId)){
+        if (customerRepo.existsById(customerId)) {
             customerRepo.deleteById(customerId);
-            return  customerId + " deleted Successfully";
-        }else{
+            return customerId + " deleted Successfully";
+        } else {
             throw new RuntimeException("no data found for that id");
         }
     }
 
+    @Override
+    public List<CustomerDTO> getAllCustomersByActivestate(boolean activeState) {
+
+
+        List<Customer> getAllCustomers = customerRepo.findAllByActiveEquals(activeState);
+
+        List<CustomerDTO> customerDTOList = new ArrayList<>();
+
+        for (Customer customer : getAllCustomers) {
+            CustomerDTO customerDTO = new CustomerDTO(
+                    customer.getCustomerId(),
+                    customer.getCustomerName(),
+                    customer.getCustomerAddress(),
+                    customer.getCustomerSalary(),
+                    customer.getCustomerNumber(),
+                    customer.getNic(),
+                    customer.isActive()
+            );
+            customerDTOList.add(customerDTO);
+        }
+        return customerDTOList;
+    }
 }
